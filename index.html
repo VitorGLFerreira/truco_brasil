@@ -19,19 +19,35 @@ button:hover{filter:brightness(1.15)}button:disabled{opacity:.4;pointer-events:n
 .hand{display:flex;gap:6px}.seat.l .hand,.seat.r .hand{flex-direction:column;gap:2px}
 .nm{padding:2px 10px;border-radius:99px;background:#0008}.nm.cur{box-shadow:0 0 14px 4px var(--gold)}
 .ctr{grid-area:c;display:grid;grid-template:repeat(3,auto)/repeat(3,auto);gap:4px;justify-items:center;align-items:center}
-.card{width:clamp(46px,12vw,70px);aspect-ratio:2/3;background:#fff;color:#111;border-radius:8px;position:relative;box-shadow:0 3px 8px #0007;font-family:Georgia,serif}
+
+/* Cartas Base */
+.card{width:clamp(46px,12vw,70px);aspect-ratio:2/3;background:#fff;color:#111;border-radius:8px;position:relative;box-shadow:0 3px 8px #0007;font-family:Georgia,serif;transition:transform .15s,box-shadow .15s;user-select:none}
 .card b{position:absolute;left:5px;top:3px;font-size:clamp(12px,3.4vw,18px)}
 .card b.bt{left:auto;top:auto;right:5px;bottom:3px;transform:rotate(180deg)}
 .card i{position:absolute;left:5px;top:clamp(16px,4.6vw,24px);font-style:normal;font-size:clamp(10px,3vw,15px)}
 .card span{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(24px,7vw,40px)}
 .rd{color:#c62828}.man{outline:3px solid var(--gold)}
 .back{background:repeating-linear-gradient(45deg,#1b3a8a 0 6px,#2a56c4 6px 12px);border:3px solid #fff}
+
+/* Estilização de Cartas */
+body.cs-1 .card:not(.back){background:linear-gradient(145deg,#22201d,#11100e);color:#f5d35a;border:2px solid #d9a016;box-shadow:0 4px 12px #000a}
+body.cs-1 .card:not(.back).rd{color:#ff5252}
+body.cs-1 .card.back{background:repeating-linear-gradient(45deg,#4a3500 0 6px,#7a5a00 6px 12px);border:3px solid #f5d35a}
+
+body.cs-2 .card:not(.back){background:#0b0f19;color:#00f3ff;border:2px solid #00f3ff;box-shadow:0 0 10px #00f3ff66}
+body.cs-2 .card:not(.back).rd{color:#ff2a85;border-color:#ff2a85;box-shadow:0 0 10px #ff2a8566}
+body.cs-2 .card.back{background:repeating-linear-gradient(-45deg,#120428 0 6px,#2a0845 6px 12px);border:2px solid #00f3ff;box-shadow:0 0 10px #00f3ff55}
+
+body.cs-3 .card:not(.back){background:radial-gradient(circle,#fdf6e3,#e6d5b8);color:#3e2723;border:2px solid #8d6e63;border-radius:10px}
+body.cs-3 .card:not(.back).rd{color:#9e2a2b}
+body.cs-3 .card.back{background:repeating-linear-gradient(45deg,#5d4037 0 6px,#3e2723 6px 12px);border:3px solid #d7ccc8}
+
 .sm{width:clamp(30px,8vw,44px)}
 .hand.on .card{cursor:pointer}.hand.on .card:hover{transform:translateY(-12px);box-shadow:0 0 16px var(--gold)}
 .deal{animation:dl .45s backwards}@keyframes dl{from{transform:translateY(-70px) scale(.5);opacity:0}}
 .pl{animation:pl .35s}@keyframes pl{from{transform:translateY(80px) scale(1.3);opacity:.3}}
 .win{outline:4px solid #ffe066;box-shadow:0 0 20px #ffe066}
-.bar{display:flex;gap:10px;justify-content:center;margin:12px 0}.bar button{min-width:150px}
+.bar{display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap}.bar button{min-width:140px}
 #hist{font-size:13px;background:#0006;border-radius:12px;padding:10px;line-height:1.6}
 #fx{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:9;text-align:center;padding:20px;font:900 clamp(34px,10vw,90px) Georgia,serif;color:var(--gold);text-shadow:0 0 30px var(--red),0 4px 0 #000}
 #fx.z{animation:z .5s}@keyframes z{from{transform:scale(2.4);opacity:0}}
@@ -42,29 +58,35 @@ input{font:inherit;padding:8px;border-radius:8px;border:0;margin-left:6px}
 h2{font-family:Georgia,serif;color:var(--gold)}.rules p{line-height:1.55}
 .gm{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}.gc{background:#0009;border:2px solid var(--gold);border-radius:18px;padding:16px;text-align:center;display:grid;gap:8px;align-content:start}.gc .ic{font:700 38px Georgia,serif;color:#fff;letter-spacing:2px}.gc h2{margin:0}
 .tb{background:radial-gradient(ellipse,var(--f1,#12804a),var(--f2,#0a4a2c));border:8px solid #5a3a1a;border-radius:28px;padding:12px;display:grid;gap:14px;justify-items:center;min-height:430px;align-content:space-between}.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.pseat{background:#0008;border-radius:12px;padding:6px 10px;text-align:center;font-size:13px;display:inline-block}.pseat.cur{box-shadow:0 0 14px 4px var(--gold)}.pseat.f{opacity:.45}.hand2{display:flex;gap:4px;justify-content:center;margin-top:4px}.sel{transform:translateY(-14px);outline:3px solid var(--gold)}.hand2 .card{cursor:pointer}
+.cprev{display:flex;gap:10px;justify-content:center;align-items:center;padding:12px;background:#0005;border-radius:14px;margin:10px 0}
+.hlist{background:#0007;border:1px solid #fff2;border-radius:14px;padding:14px;line-height:1.8;margin:14px 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id=menu class="scr on"><div class=logo>♠ TRUCO ♥<br>BRASIL</div><div id=prof class=prof></div>
-<div class=gm><div class=gc><div class=ic>♠ ♥ ♣</div><h2>Truco</h2><p>Chame o truco, blefe e vença seus adversários!</p><button class=gold onclick="start(2)">JOGAR TRUCO</button><button onclick="start(4)">Truco 2x2 com parceiro</button><button onclick="rmUi()">Criar partida com amigos</button></div><div class=gc><div class=ic>🪙 A♠ K♠</div><h2>Poker</h2><p>Use sua estratégia e forme a melhor mão!</p><button class=gold onclick="setup('pk')">JOGAR POKER</button></div><div class=gc><div class=ic>4♥ 5♥ 6♥</div><h2>Cacheta</h2><p>Monte suas combinações e seja o primeiro a bater!</p><button class=gold onclick="setup('ck')">JOGAR CACHETA</button></div></div><div class=bar><button onclick="show('rules')">REGRAS DO TRUCO</button><button onclick="show('cfg')">CONFIGURAÇÕES</button></div><div id=hl style="text-align:center;font-size:13px;margin-top:10px"></div><div id=ach class=ach></div></div>
+<div class=gm><div class=gc><div class=ic>♠ ♥ ♣</div><h2>Truco</h2><p>Chame o truco, blefe e vença seus adversários!</p><button class=gold onclick="setup('tr',2)">JOGAR TRUCO</button><button onclick="setup('tr',4)">Truco 2x2 com parceiro</button><button onclick="rmG('tr')">Criar partida com amigos</button></div><div class=gc><div class=ic>🪙 A♠ K♠</div><h2>Poker</h2><p>Use sua estratégia e forme a melhor mão!</p><button class=gold onclick="setup('pk')">JOGAR POKER</button><button onclick="rmG('pk')">Criar partida com amigos</button></div><div class=gc><div class=ic>4♥ 5♥ 6♥</div><h2>Cacheta</h2><p>Monte suas combinações e seja o primeiro a bater!</p><button class=gold onclick="setup('ck')">JOGAR CACHETA</button><button onclick="rmG('ck')">Criar partida com amigos</button></div></div><div class=bar><button onclick="show('rules')">REGRAS DO TRUCO</button><button onclick="show('hist_scr')">HISTÓRICO</button><button onclick="show('cfg')">CONFIGURAÇÕES</button></div><div id=ach class=ach></div></div>
 <div id=rules class="scr rules"><h2>Regras (Truco Paulista)</h2>
 <p>Baralho de 40 cartas (sem 8, 9, 10 e curingas). Cada jogador recebe 3 cartas. A carta <b>vira</b> define a <b>manilha</b>: a carta seguinte na ordem 4-5-6-7-Q-J-K-A-2-3. Entre as manilhas: Paus (zap) &gt; Copas &gt; Espadas &gt; Ouros.</p>
 <p>Demais cartas, da mais forte à mais fraca: 3, 2, A, K, J, Q, 7, 6, 5, 4. Cada mão tem até 3 rodadas; vence quem ganhar 2. Se a primeira empatar, a segunda decide; se a segunda empatar, vale a primeira; se tudo empatar, ninguém pontua.</p>
 <p>A mão vale 1 ponto. TRUCO sobe para 3; o adversário pode aceitar, correr (quem pediu ganha o valor anterior) ou aumentar para 6, depois 9 e 12. Quem pediu o último aumento não pode pedir de novo. Vence a partida quem chegar a 12 pontos. Se a vira for o 2 ou o 3, a manilha é o 4 (o 3 nunca é manilha). Mão de onze: a dupla com 11 pontos vê as cartas e escolhe jogar (a mão vale 3, sem truco) ou correr (o adversário ganha 1). Mão de ferro: se as duas duplas têm 11, joga-se no escuro, sem ver as próprias cartas, valendo a partida. No 2x2 você joga com o Parceiro (azul) contra os Oponentes (vermelhos).</p>
 <button onclick="show('menu')">Voltar</button></div>
 <div id=cfg class=scr></div>
-<div id=game class=scr><div id=hud></div><div id=tbl></div><div class=bar><button id=tr class=gold onclick="clickTr()">TRUCO</button><button class=red onclick="quit()">Sair</button></div><div id=hist></div></div>
+<div id=hist_scr class=scr></div>
+<div id=game class="scr"><div id=hud></div><div id=tbl></div><div class=bar><button id=tr class=gold onclick="clickTr()">TRUCO</button><button class=red onclick="quit()">Sair</button></div><div id=hist></div></div>
 <div id=set class=scr></div><div id=rm class=scr></div><div id=pk class=scr><div id=pkh style="text-align:center;margin-bottom:8px"></div><div id=pkt class=tb></div><div class=bar id=pka></div><div class=bar><button onclick="pkEnd()">Encerrar mesa</button><button class=red onclick="quit()">Sair</button></div><div id=pkl style="font-size:13px;background:#0006;border-radius:12px;padding:10px;line-height:1.6"></div></div><div id=ck class=scr><div id=ckh style="text-align:center;margin-bottom:8px"></div><div id=ckt class=tb></div><div class=bar id=cka style="flex-wrap:wrap"></div><div id=ckl style="font-size:13px;background:#0006;border-radius:12px;padding:10px;line-height:1.6"></div></div><div id=fx></div><div id=mod></div><div id=end></div>
 <script>
 const S=['♦','♠','♥','♣'],R=['4','5','6','7','Q','J','K','A','2','3'],NX={1:3,3:6,6:9,9:12},NM={3:'TRUCO',6:'SEIS',9:'NOVE',12:'DOZE'},AV=['😎','🤠','🧑‍🌾','👑','🦊'];
+const CS=['Clássico','Ouro Real','Neon','Pergaminho'];
 const $=i=>document.getElementById(i);
 let P;try{P=JSON.parse(localStorage.getItem('tb'))}catch(e){}
-P=Object.assign({name:'Jogador',xp:0,w:0,l:0,d:1,snd:1,av:0,hw:0,t12:0},P||{});
+P=Object.assign({name:'Jogador',xp:0,w:0,l:0,d:1,snd:1,av:0,hw:0,t12:0,cs:0},P||{});
 const save=()=>{try{localStorage.setItem('tb',JSON.stringify(P))}catch(e){}};
 const AC=[['Primeira vitória',p=>p.w>=1],['Veterano: 10 vitórias',p=>p.w>=10],['Mestre: vencer no Difícil',p=>p.hw],['Doze: mão de 12 pontos',p=>p.t12]];
 let ac;function beep(f,d=.08){if(!P.snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
-function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==id));if(id=='menu')home();if(id=='cfg')cfg()}
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==id));if(id=='menu')home();if(id=='cfg')cfg();if(id=='hist_scr')histScr()}
+function cardPreview(){return `<div class=cprev><div class="card"><b>A</b><i>♠</i><span>♠</span><b class=bt>A</b></div><div class="card rd"><b>7</b><i>♥</i><span>♥</span><b class=bt>7</b></div><div class="card back"></div></div>`}
 function home(){const t=P.w+P.l;$('prof').innerHTML=`<span style="font-size:42px">${AV[P.av]}</span><div><b>${P.name}</b><br>Nível ${1+(P.xp/100|0)} · XP ${P.xp%100}/100<br>${P.w} vitórias, ${P.l} derrotas (${t?Math.round(P.w/t*100):0}%)</div>`;$('ach').innerHTML=AC.map(a=>`<span class="${a[1](P)?'got':''}">🏆 ${a[0]}</span>`).join('')}
-function cfg(){$('cfg').innerHTML=`<h2>Configurações</h2><p>Nome<input maxlength=14 value="${P.name}" oninput="P.name=this.value||'Jogador';save()"></p><p>Avatar: ${AV.map((a,i)=>`<button class="${i==P.av?'gold':''}" onclick="P.av=${i};save();cfg()">${a}</button>`).join(' ')}</p><p>Dificuldade: ${['Fácil','Médio','Difícil'].map((a,i)=>`<button class="${i==P.d?'gold':''}" onclick="P.d=${i};save();cfg()">${a}</button>`).join(' ')}</p><p><button onclick="P.snd^=1;save();cfg()">Som: ${P.snd?'ligado':'desligado'}</button></p><button onclick="show('menu')">Voltar</button>`}
+function histScr(){$('hist_scr').innerHTML=`<h2>Histórico de Partidas</h2><div class=hlist><b>Placar por jogo (Vitórias x Derrotas):</b><br>🃏 Truco: ${P.g.tr[0]} x ${P.g.tr[1]}<br>🪙 Poker: ${P.g.pk[0]} x ${P.g.pk[1]}<br>🂡 Cacheta: ${P.g.ck[0]} x ${P.g.ck[1]}</div><div class=hlist><b>Últimas partidas jogadas:</b><br>${P.hl.length?P.hl.join('<br>'):'Nenhuma partida registrada ainda.'}</div><button onclick="show('menu')">Voltar</button>`}
+function cfg(){$('cfg').innerHTML=`<h2>Configurações</h2><p>Nome<input maxlength=14 value="${P.name}" oninput="P.name=this.value||'Jogador';save()"></p><p>Avatar: ${AV.map((a,i)=>`<button class="${i==P.av?'gold':''}" onclick="P.av=${i};save();cfg()">${a}</button>`).join(' ')}</p><p>Estilo das Cartas: ${CS.map((a,i)=>`<button class="${i==(P.cs||0)?'gold':''}" onclick="P.cs=${i};theme();save();cfg()">${a}</button>`).join(' ')}</p>${cardPreview()}<p>Dificuldade: ${['Fácil','Médio','Difícil'].map((a,i)=>`<button class="${i==P.d?'gold':''}" onclick="P.d=${i};save();cfg()">${a}</button>`).join(' ')}</p><p><button onclick="P.snd^=1;save();cfg()">Som: ${P.snd?'ligado':'desligado'}</button></p><button onclick="show('menu')">Voltar</button>`}
 let G;
 const sleep=ms=>{const g=G;return new Promise((r,j)=>setTimeout(()=>g.dead?j():r(),ms))};
 const shuf=a=>{for(let i=a.length;--i;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -139,12 +161,14 @@ const e=$('end');e.style.display='grid';e.innerHTML=`<div class=box><div class=b
 P.g=P.g||{tr:[0,0],pk:[0,0],ck:[0,0]};P.hl=P.hl||[];
 AC.push(['Poker: vencer uma mesa',p=>p.g.pk[0]>0],['Cacheta: vencer uma partida',p=>p.g.ck[0]>0]);
 const GN={tr:'Truco',pk:'Poker',ck:'Cacheta'},TH=[['#12804a','#0a4a2c'],['#1f5fa8','#0f2f5a'],['#8a1f3d','#4a0f20']];
-function rec(g,win,t,xp){P.w+=win;P.l+=!win;P.g[g][win?0:1]++;P.xp+=xp;P.hl.unshift((win?'✅ ':'❌ ')+GN[g]+': '+t);P.hl.length=Math.min(P.hl.length,8);save()}
-const _h=home;home=function(){_h();$('hl').innerHTML=`<b>Por jogo (V x D):</b> Truco ${P.g.tr.join('x')} · Poker ${P.g.pk.join('x')} · Cacheta ${P.g.ck.join('x')}<br>`+P.hl.join('<br>')};
+function rec(g,win,t,xp){P.w+=win;P.l+=!win;P.g[g][win?0:1]++;P.xp+=xp;P.hl.unshift((win?'✅ ':'❌ ')+GN[g]+': '+t);P.hl.length=Math.min(P.hl.length,15);save()}
 const sl=ms=>sleep(ms*[1.6,1,.5][P.sp==null?1:P.sp]);
-function theme(){const s=document.documentElement.style,t=TH[P.th||0];s.setProperty('--f1',t[0]);s.setProperty('--f2',t[1])}
-function setup(g){theme();const o=(k,a,d)=>a.map((x,i)=>`<button class="${(P[k]==null?d:P[k])==i?'gold':''}" onclick="P.${k}=${i};save();setup('${g}')">${x}</button>`).join(' ');
-$('set').innerHTML=`<h2>${GN[g]}: configurar</h2><p>Jogadores: ${o(g+'n',['2','3','4'],g=='pk'?2:1).replace(/>(\d)</g,(m,d)=>'>'+d+'<')}</p><p>Dificuldade da IA: ${o('d',['Fácil','Médio','Difícil'],1)}</p><p>Velocidade: ${o('sp',['Lenta','Normal','Rápida'],1)}</p><p>Som: ${o('snd',['Mudo','Ligado'],1)}</p><p>Mesa: ${o('th',['Verde','Azul','Vinho'],0)}</p>${g=='ck'?`<p>Variação: ${o('cj',['Sem curingas','Com 4 curingas'],1)}</p>`:'<p>Blinds 10/20, 1000 fichas virtuais por jogador.</p>'}<button class=gold onclick="${g}Start()">COMEÇAR</button> <button onclick="show('menu')">Voltar</button>`;show('set')}
+function theme(){const s=document.documentElement.style,t=TH[P.th||0];s.setProperty('--f1',t[0]);s.setProperty('--f2',t[1]);document.body.className='cs-'+(P.cs||0)}
+function setup(g,tn){if(tn)P.trn=tn;theme();const o=(k,a,d)=>a.map((x,i)=>`<button class="${(P[k]==null?d:P[k])==i?'gold':''}" onclick="P.${k}=${i};theme();save();setup('${g}')">${x}</button>`).join(' ');
+const playersHtml=g=='tr'?`<p>Modo: ${[2,4].map(n=>`<button class="${(P.trn||2)==n?'gold':''}" onclick="P.trn=${n};save();setup('tr')">${n==2?'1x1':'2x2 com parceiro'}</button>`).join(' ')}</p>`:`<p>Jogadores: ${o(g+'n',['2','3','4'],g=='pk'?2:1)}</p>`;
+const extraHtml=g=='ck'?`<p>Variação: ${o('cj',['Sem curingas','Com 4 curingas'],1)}</p><p>Bater com: ${o('cb',['9 cartas (descarta 1)','10 cartas (sem descartar)','9 ou 10'],2)}</p>`:g=='pk'?'<p>Blinds 10/20, 1000 fichas virtuais por jogador.</p>':'<p>Partida até 12 pontos (Truco Paulista).</p>';
+const startCall=g=='tr'?`start(${P.trn||2})`:`${g}Start()`;
+$('set').innerHTML=`<h2>${GN[g]}: preparar partida</h2>${playersHtml}<p>Estilo das Cartas: ${o('cs',CS,0)}</p>${cardPreview()}<p>Dificuldade da IA: ${o('d',['Fácil','Médio','Difícil'],1)}</p>${g!='tr'?`<p>Velocidade: ${o('sp',['Lenta','Normal','Rápida'],1)}</p><p>Mesa: ${o('th',['Verde','Azul','Vinho'],0)}</p>`:''}<p>Som: ${o('snd',['Mudo','Ligado'],1)}</p>${extraHtml}<button class=gold onclick="${startCall}">COMEÇAR</button> <button onclick="show('menu')">Voltar</button>`;show('set')}
 function over(win,t,g){beep(win?660:150,.4);$('mod').style.display='none';const e=$('end');e.style.display='grid';e.innerHTML=`<div class=box><div class=big>${win?'🏆 VITÓRIA!':'FIM DE JOGO'}</div><p>${t}</p><button class=gold onclick="$('end').style.display='none';setup('${g}')">Jogar de novo</button><button onclick="$('end').style.display='none';show('menu')">Menu</button></div>`}
 /* ===== POKER ===== */
 let PK;const PKN=['Carta alta','Um par','Dois pares','Trinca','Sequência','Flush','Full House','Quadra','Straight Flush','Royal Flush'];
@@ -156,9 +180,9 @@ const m={};r.forEach(x=>m[x]=(m[x]||0)+1);const g=Object.entries(m).map(([k,v])=
 if(st&&f)return[st==14?9:8,st];if(n=='41')return[7,...k];if(n=='32')return[6,...k];if(f)return[5,...r];if(st)return[4,st];if(n=='311')return[3,...k];if(n=='221')return[2,...k];if(n[0]=='2')return[1,...k];return[0,...r]}
 function best(c){let b=null;for(let i=0;i<c.length;i++)for(let j=i+1;j<c.length;j++){const e=ev5(c.filter((_,k)=>k!=i&&k!=j));if(!b||cmp(e,b)>0)b=e}return b}
 function pkStart(){G={dead:0};const n=(P.pkn==null?2:P.pkn)+2;PK={pl:['Você','Ana','Beto','Caio'].slice(0,n).map((x,i)=>({id:i,n:x,chips:1000,h:[],bet:0,tot:0})),dl:0,hist:[],log:[],comm:[],vis:0,pot:0,cb:0,st:0};$('end').style.display='none';show('pk');pkMatch()}
-async function pkMatch(){try{while(PK.pl[0].chips>0&&PK.pl.filter(p=>p.chips>0).length>1)await pkHand();pkFin(PK.pl[0].chips>0)}catch(e){}}
-function pkFin(w){const c=PK.pl[0].chips;rec('pk',w,c+' fichas',w?60+P.d*30:10);PK.hum=0;over(w,'Fichas finais: '+c,'pk')}
-function pkEnd(){if(G.dead)return;G.dead=true;pkFin(PK.pl[0].chips>1000)}
+async function pkMatch(){try{while((RM.host||PK.pl[0].chips>0)&&PK.pl.filter(p=>p.chips>0).length>1)await pkHand();pkFin(PK.pl[0].chips>0)}catch(e){}}
+function pkFin(w){if(RM.host&&RM.gm=='pk'){RM.room.emit('end',{g:'pk',ch:PK.pl.map(p=>p.chips)});RM.host=0;RM.rs=[]}const c=PK.pl[0].chips;rec('pk',w,c+' fichas',w?60+P.d*30:10);PK.hum=0;over(w,'Fichas finais: '+c,'pk')}
+function pkEnd(){if(RM.g)return quit();if(G.dead)return;G.dead=true;pkFin(PK.pl[0].chips>1000)}
 const lg=t=>PK.log.unshift(t);
 function put(p,n){n=Math.min(n,p.chips);p.chips-=n;p.bet+=n;p.tot+=n;PK.pot+=n;if(!p.chips)p.allin=1;if(p.bet>PK.cb)PK.cb=p.bet}
 function apply(p,a,v){const tc=PK.cb-p.bet;if(a=='f'){p.fold=1;lg(p.n+' desiste')}else if(a=='c'){put(p,tc);lg(p.n+(tc?' paga '+tc:' passa'))}else if(a=='r'){put(p,tc+v);lg(p.n+' aumenta +'+v)}else{put(p,p.chips);lg(p.n+' vai ALL-IN')}beep(250)}
@@ -168,7 +192,7 @@ function ai(p){const tc=PK.cb-p.bet,s=pks(p)+(Math.random()-.5)*(.3-.1*P.d),po=t
 if(tc==0){if(s>.6&&Math.random()<.35+.15*P.d)a='r',v=Math.max(20,20*Math.ceil(PK.pot*(.3+Math.random()*.5)/20))}
 else if(s<.25+po*.6&&!(P.d&&Math.random()<.05))a='f';else if(s>.82&&Math.random()<.4+.2*P.d)a='r',v=40+20*(Math.random()*3|0);
 if(a=='r'&&p.chips<=tc+v)a=s>.7?'a':'c';apply(p,a,v)}
-async function decide(p){if(p.id){await sl(800);ai(p)}else{const[a,v]=await new Promise(r=>{PK.hres=r;PK.hum=1;pkRender()});apply(p,a,v)}pkRender();await sl(300)}
+async function decide(p){if(p.id&&!RM.rs.includes(p.id)){await sl(800);ai(p)}else if(p.id){const[a,v]=await remPk(p.id);apply(p,a,v)}else{const[a,v]=await new Promise(r=>{PK.hres=r;PK.hum=1;pkRender()});apply(p,a,v)}pkRender();await sl(300)}
 function pkA(a){if(!PK.hum)return;PK.hum=0;const v=+(($('ra')||{}).value||0);PK.hres([a,v])}
 async function round(f){const pl=PK.pl,n=pl.length;let ac=new Set(),i=f;while(1){const lv=pl.filter(p=>!p.fold);if(lv.length<2)return;const a=lv.filter(p=>!p.allin);
 if(a.every(p=>ac.has(p.id)&&p.bet==PK.cb)||(a.length<2&&a.every(p=>p.bet>=PK.cb)))return;
@@ -201,28 +225,31 @@ const val=c=>c.j?15:Math.min(c.r,10);
 function pen(h){let b=1e9;for(let m=0;m<1<<h.length;m++){const g=h.filter((_,i)=>m>>i&1);if(m&&!ok(g))continue;b=Math.min(b,h.filter((_,i)=>!(m>>i&1)).reduce((s,c)=>s+val(c),0))}return b}
 function draw(t,fd){if(!fd&&!CK.st.length&&CK.dc.length>1){const tp=CK.dc.pop();CK.st=shuf(CK.dc);CK.dc=[tp]}const c=fd?CK.dc.pop():CK.st.pop();if(!c)return 0;CK.h[t].push(c);beep(260);return 1}
 function ckStart(){G={dead:0};const n=(P.ckn==null?1:P.ckn)+2;CK={n,names:['Você','Ana','Beto','Caio'].slice(0,n),sc:Array(n).fill(0),h:[],st:[],dc:[],sel:new Set(),turn:0,ph:0,msg:'',hist:[],first:0};$('end').style.display='none';show('ck');ckMatch()}
-async function ckMatch(){try{while(Math.max(...CK.sc)<40)await ckRound();const w=CK.sc[0]==Math.min(...CK.sc);rec('ck',w,CK.sc.join(' - '),w?60+P.d*30:10);over(w,'Pontos (menos é melhor): '+CK.sc.join(' · '),'ck')}catch(e){}}
+async function ckMatch(){try{while(Math.max(...CK.sc)<40)await ckRound();const w=CK.sc[0]==Math.min(...CK.sc);if(RM.host&&RM.gm=='ck'){RM.room.emit('end',{g:'ck',sc:CK.sc});RM.host=0;RM.rs=[]}rec('ck',w,CK.sc.join(' - '),w?60+P.d*30:10);over(w,'Pontos (menos é melhor): '+CK.sc.join(' · '),'ck')}catch(e){}}
 async function ckRound(){const n=CK.n,dk=[];for(let d=0;d<2;d++)for(let s=0;s<4;s++)for(let r=1;r<14;r++)dk.push({r,s,j:0});if(P.cj!==0)for(let i=0;i<4;i++)dk.push({r:0,s:0,j:1});shuf(dk);
 CK.h=[...Array(n)].map(()=>Array.from({length:9},()=>dk.pop()));CK.dc=[dk.pop()];CK.st=dk;CK.sel=new Set();CK.show=0;let t=CK.first;CK.first=(t+1)%n;let w=-1;
-while(1){CK.turn=t;CK.ph=0;ckRender();const r=t==0?await ckHuman():await ckAI(t);if(r=='win'){w=t;break}if(r=='draw')break;t=(t+1)%n}
+while(1){CK.turn=t;CK.ph=0;ckRender();const r=t==0?await ckHuman():RM.rs.includes(t)?await ckRemote(t):await ckAI(t);if(r=='win'){w=t;break}if(r=='draw')break;t=(t+1)%n}
 CK.show=1;let s='Monte esgotado: rodada empatada.';if(w>=0){CK.h.forEach((h,i)=>{if(i!=w)CK.sc[i]+=pen(h)});s=CK.names[w]+' bateu! Placar: '+CK.sc.join(' · ')}CK.msg=s;CK.hist.unshift(s);ckRender();await sl(3800)}
-async function ckHuman(){CK.sel=new Set();CK.msg='Sua vez: compre do monte ou pegue o descarte.';ckRender();const f=await new Promise(r=>CK.res=r);if(!draw(0,f=='d'))return 'draw';
-CK.ph=1;CK.msg='Selecione 1 carta para descartar ou bater (use Conferir para validar jogos).';ckRender();const[a,i]=await new Promise(r=>CK.res=r);CK.dc.push(CK.h[0].splice(i,1)[0]);CK.ph=0;CK.sel=new Set();return a=='b'?'win':0}
-async function ckAI(t){await sl(900);const h=CK.h[t],top=CK.dc[CK.dc.length-1],d=P.d,bd=c=>{let b=[-1,0];c.forEach((_,i)=>{const s=mm(c.filter((_,x)=>x!=i));if(s>b[0])b=[s,i]});return b};
+async function ckHuman(){CK.sel=new Set();CK.msg='Sua vez: compre do monte ou pegue o descarte. Se suas cartas já formam jogos, toque em BATER.';ckRender();const f=await new Promise(r=>CK.res=r);if(f=='b')return 'win';if(!draw(0,f=='d'))return 'draw';
+CK.ph=1;CK.msg='Toque em BATER se já tem jogos (ele descarta sozinho a carta que sobra) ou descarte 1 carta para passar a vez.';ckRender();const[a,i]=await new Promise(r=>CK.res=r);if(i>=0)CK.dc.push(CK.h[0].splice(i,1)[0]);CK.ph=0;CK.sel=new Set();return a=='b'?'win':0}
+async function ckAI(t){await sl(900);if(P.cb!=1&&ok(CK.h[t]))return 'win';const h=CK.h[t],top=CK.dc[CK.dc.length-1],d=P.d,bd=c=>{let b=[-1,0];c.forEach((_,i)=>{const s=mm(c.filter((_,x)=>x!=i));if(s>b[0])b=[s,i]});return b};
 let fd=d?bd(h.concat(top))[0]>mm(h):Math.random()<.3;if(d==1&&Math.random()<.25)fd=false;if(!draw(t,fd))return 'draw';
-let i=d&&!(d==1&&Math.random()<.15)?bd(h)[1]:Math.random()*h.length|0;const win=ok(h.filter((_,x)=>x!=i));CK.dc.push(h.splice(i,1)[0]);return win?'win':0}
+let i=d&&!(d==1&&Math.random()<.15)?bd(h)[1]:Math.random()*h.length|0;if(P.cb!=0&&ok(h))return 'win';const win=P.cb!=1&&ok(h.filter((_,x)=>x!=i));CK.dc.push(h.splice(i,1)[0]);return win?'win':0}
+function ckMove(d){const h=CK.h[0];if(CK.sel.size!=1){CK.msg='Selecione 1 carta para mover.';return ckRender()}const i=[...CK.sel][0],j=i+d;if(j<0||j>=h.length)return;[h[i],h[j]]=[h[j],h[i]];CK.sel=new Set([j]);ckRender()}
+function ckDrop(j){const i=CK.dr,h=CK.h[0];if(i==null||i==j)return;h.splice(j,0,h.splice(i,1)[0]);CK.sel=new Set();CK.dr=null;ckRender()}
 function ckSel(i){if(CK.turn==0){CK.sel.has(i)?CK.sel.delete(i):CK.sel.add(i);ckRender()}}
 function ck(a){if(CK.turn!=0||!CK.res)return;const h=CK.h[0];
-if(CK.ph==0){if(a=='s'||a=='d'){const r=CK.res;CK.res=0;r(a)}return}
+if(CK.ph==0){if(a=='s'||a=='d'){const r=CK.res;CK.res=0;r(a)}else if(a=='b'){if(P.cb==1)CK.msg='Neste modo só bate com 10 cartas (compre antes).';else if(ok(h)){const r=CK.res;CK.res=0;r('b')}else CK.msg='❌ Suas 9 cartas ainda não formam jogos válidos.';ckRender()}return}
+if(a=='b'){const go=i=>{const r=CK.res;CK.res=0;r(['b',i])};if(CK.sel.size==1){const i=[...CK.sel][0];if(P.cb==1)CK.msg='Neste modo só bate com 10 cartas.';else if(ok(h.filter((_,x)=>x!=i)))return go(i);else CK.msg='❌ Descartando essa carta, as 9 restantes não formam jogos.'}else{if(P.cb!=0&&ok(h))return go(-1);const k=P.cb==1?-1:h.findIndex((_,x)=>ok(h.filter((_,y)=>y!=x)));if(k>=0)return go(k);CK.msg='❌ Ainda não há jogos válidos para bater.'}ckRender();return}
 if(a=='o'){h.sort((x,y)=>x.s-y.s||x.r-y.r);CK.sel=new Set()}else if(a=='v'){const g=h.filter((_,i)=>CK.sel.has(i));CK.msg=g.length<3?'Selecione 3 ou mais cartas.':ok(g)?'✅ Jogo válido!':'❌ Jogo inválido.'}
-else if(CK.sel.size!=1)CK.msg='Selecione 1 carta primeiro.';else{const i=[...CK.sel][0];if(a=='b'&&!ok(h.filter((_,x)=>x!=i)))CK.msg='❌ As 9 cartas restantes ainda não formam jogos válidos.';else{const r=CK.res;CK.res=0;r([a,i]);return}}ckRender()}
+else if(a=='b'&&!CK.sel.size){if(P.cb==0)CK.msg='Neste modo só bate com 9: selecione a carta a descartar.';else if(!ok(h))CK.msg='❌ As 10 cartas ainda não formam jogos válidos.';else{const r=CK.res;CK.res=0;r(['b',-1]);return}}else if(CK.sel.size!=1)CK.msg='Selecione 1 carta primeiro.';else{const i=[...CK.sel][0];if(a=='b'&&P.cb==1)CK.msg='Neste modo só bate com 10: deixe nenhuma carta selecionada e toque em BATER.';else if(a=='b'&&!ok(h.filter((_,x)=>x!=i)))CK.msg='❌ As 9 cartas restantes ainda não formam jogos válidos.';else{const r=CK.res;CK.res=0;r([a,i]);return}}ckRender()}
 function ckRender(){const h=CK.h,top=CK.dc[CK.dc.length-1];
 $('ckh').innerHTML=CK.names.map((x,i)=>`<span class="pseat ${CK.turn==i?'cur':''}">${x}: <b>${CK.sc[i]}</b></span>`).join(' ')+' <small>(quem chegar a 40 pontos encerra; menos é melhor)</small>';
-$('ckt').innerHTML=`<div class=row>${h.slice(1).map((x,i)=>`<div class=pseat><b>${CK.names[i+1]}</b><div class=hand2>${x.map(c=>CK.show?ccard(c,'sm'):'<div class="card back sm"></div>').join('')}</div></div>`).join('')}</div><div class=row><div onclick="ck('s')" style="cursor:pointer;text-align:center"><div class="card back"></div><small>Monte (${CK.st.length})</small></div><div onclick="ck('d')" style="cursor:pointer;text-align:center">${top?ccard(top):''}<small>Descarte</small></div></div><div class=pseat><b>Você</b><div class=hand2 style="flex-wrap:wrap">${h[0].map((c,i)=>ccard(c,CK.sel.has(i)?'sel':'',`onclick="ckSel(${i})"`)).join('')}</div></div>`;
-$('cka').innerHTML=`<div style="flex-basis:100%;text-align:center">${CK.msg}</div>`+(CK.ph==1&&CK.turn==0?`<button onclick="ck('o')">Ordenar</button><button onclick="ck('v')">Conferir seleção</button><button onclick="ck('x')">Descartar</button><button class=gold onclick="ck('b')">BATER</button>`:'')+`<button class=red onclick="quit()">Sair</button>`;
+$('ckt').innerHTML=`<div class=row>${h.slice(1).map((x,i)=>`<div class=pseat><b>${CK.names[i+1]}</b><div class=hand2>${x.map(c=>CK.show?ccard(c,'sm'):'<div class="card back sm"></div>').join('')}</div></div>`).join('')}</div><div class=row><div onclick="ck('s')" style="cursor:pointer;text-align:center"><div class="card back"></div><small>Monte (${CK.st.length})</small></div><div onclick="ck('d')" style="cursor:pointer;text-align:center">${top?ccard(top):''}<small>Descarte</small></div></div><div class=pseat><b>Você</b><div class=hand2 style="flex-wrap:wrap">${h[0].map((c,i)=>ccard(c,CK.sel.has(i)?'sel':'',`draggable=true ondragstart="CK.dr=${i}" ondragover="event.preventDefault()" ondrop="ckDrop(${i})" onclick="ckSel(${i})"`)).join('')}</div></div>`;
+$('cka').innerHTML=`<div style="flex-basis:100%;text-align:center">${CK.msg}</div><button onclick="ckMove(-1)">◀ Mover</button><button onclick="ckMove(1)">Mover ▶</button>`+(CK.ph==0&&CK.turn==0&&CK.res?`<button class=gold onclick="ck('b')">BATER</button>`:'')+(CK.ph==1&&CK.turn==0?`<button onclick="ck('o')">Ordenar</button><button onclick="ck('v')">Conferir seleção</button><button onclick="ck('x')">Descartar</button><button class=gold onclick="ck('b')">BATER</button>`:'')+`<button class=red onclick="quit()">Sair</button>`;
 $('ckl').innerHTML='<b>Histórico:</b><br>'+CK.hist.join('<br>')}
 /* ===== SALAS (Truco) ===== */
-let RM={rs:[],wait:{},answ:{},seats:{},nm:{},n:2};
+let RM={rs:[],wait:{},answ:{},seats:{},nm:{},n:2,gm:'tr'};
 const _rd=render;render=function(){_rd();bcState()};
 const _q=quit;quit=function(){try{RM.room&&RM.room.leave()}catch(e){}RM.host=0;RM.g=0;RM.room=null;RM.rs=[];RM.nm={};RM.seats={};RM.started=0;try{_q()}catch(e){show('menu')}};
 function view(k){const n=G.n,f=k%2,t=x=>x<0?x:f?1-x:x,m=j=>(j+k)%n,sw=s=>f?s.replace(/[AV]/g,c=>c=='A'?'V':'A'):s;
@@ -237,20 +264,39 @@ async function go11(t){if(t==0)return ask11();const s=RM.rs.find(x=>x%2==1);retu
 function gact(m){if(G.myTurn){G.myTurn=false;RM.room.emit('act',m)}}
 function gans(a){$('mod').style.display='none';RM.am=0;RM.room.emit('ans',{a})}
 function gmod(){const m=$('mod');if(G.ask){if(RM.am!=G.ask){RM.am=G.ask;m.style.display='grid';m.innerHTML=G.ask==11?`<div class=box><h2>Mão de onze!</h2><p>Jogar vale 3 pontos (sem aumentos). Correr dá 1 ponto ao adversário.</p><button class=gold onclick="gans('a')">JOGAR</button><button class=red onclick="gans('r')">CORRER</button></div>`:`<div class=box><h2>${NM[G.ask]}! Vale ${G.ask}</h2><button onclick="gans('a')">ACEITAR</button><button class=red onclick="gans('r')">CORRER</button>${G.ask<12?`<button class=gold onclick="gans('u')">AUMENTAR PARA ${NX[G.ask]}</button>`:''}</div>`}}else if(RM.am){RM.am=0;m.style.display='none'}}
-function gEnd(d){const my=RM.seat%2,win=d.w==my,sc=my?[d.sc[1],d.sc[0]]:d.sc;rec('tr',win,sc[0]+' x '+sc[1]+' (sala)',win?50:10);try{RM.room.leave()}catch(e){}RM.g=0;RM.room=null;$('mod').style.display='none';beep(win?660:150,.4);const e=$('end');e.style.display='grid';e.innerHTML=`<div class=box><div class=big>${win?'🏆 VITÓRIA!':'DERROTA'}</div><h2>${sc[0]} x ${sc[1]}</h2><button onclick="$('end').style.display='none';show('menu')">Menu</button></div>`}
-function rmUi(msg){$('rm').innerHTML=`<h2>Partida com amigos (Truco)</h2>${RM.room?`<p>Código da sala: <b style="font-size:30px;color:var(--gold)">${RM.code}</b></p><p>Na sala: ${Object.values(RM.nm).join(', ')||'—'}</p>${RM.host?`<button class=gold onclick="rmGo()">INICIAR PARTIDA</button> <small>Vagas vazias viram IA.</small>`:'<p>Aguardando o anfitrião iniciar...</p>'}`:`<p>Modo: ${[2,4].map(n=>`<button class="${RM.n==n?'gold':''}" onclick="RM.n=${n};rmUi()">${n==2?'1x1':'2x2'}</button>`).join(' ')} <button class=gold onclick="rmHost()">CRIAR SALA</button></p><p>Ou entre com um código: <input id=rc maxlength=6 size=6> <button onclick="rmJoin()">ENTRAR</button></p>`}<p>${msg||''}</p><button onclick="quit();show('menu')">Voltar</button>`;show('rm')}
+function gEnd(d){if(d.g)return gEnd2(d);const my=RM.seat%2,win=d.w==my,sc=my?[d.sc[1],d.sc[0]]:d.sc;rec('tr',win,sc[0]+' x '+sc[1]+' (sala)',win?50:10);try{RM.room.leave()}catch(e){}RM.g=0;RM.room=null;$('mod').style.display='none';beep(win?660:150,.4);const e=$('end');e.style.display='grid';e.innerHTML=`<div class=box><div class=big>${win?'🏆 VITÓRIA!':'DERROTA'}</div><h2>${sc[0]} x ${sc[1]}</h2><button onclick="$('end').style.display='none';show('menu')">Menu</button></div>`}
+function rmUi(msg){$('rm').innerHTML=`<h2>Partida com amigos</h2>${RM.room?`<p>Código da sala: <b style="font-size:30px;color:var(--gold)">${RM.code}</b></p><p>Na sala: ${Object.values(RM.nm).join(', ')||'—'}</p>${RM.host?`<button class=gold onclick="rmGo()">INICIAR PARTIDA</button> <small>Vagas vazias viram IA.</small>`:'<p>Aguardando o anfitrião iniciar...</p>'}`:`<p>${GN[RM.gm]}. ${RM.gm=='tr'?'Modo':'Jogadores'}: ${(RM.gm=='tr'?[2,4]:[2,3,4]).map(n=>`<button class="${RM.n==n?'gold':''}" onclick="RM.n=${n};rmUi()">${RM.gm!='tr'?n:n==2?'1x1':'2x2'}</button>`).join(' ')} <button class=gold onclick="rmHost()">CRIAR SALA</button></p><p>Ou entre com um código: <input id=rc maxlength=6 size=6> <button onclick="rmJoin()">ENTRAR</button></p>`}<p>${msg||''}</p><button onclick="quit();show('menu')">Voltar</button>`;show('rm')}
 async function rmOpen(code){try{const room=await claude.use('room');if(!room)throw 0;return await room.join('tb-'+code)}catch(e){rmUi('Salas indisponíveis: abra a página logado, com o link compartilhado com permissão de colaborador.');return null}}
-async function rmHost(){const code=Math.random().toString(36).slice(2,6),r=await rmOpen(code);if(!r)return;Object.assign(RM,{room:r,code,host:1,g:0,started:0,seats:{},nm:{0:P.name},rs:[],free:RM.n==2?[1]:[1,2,3]});
-r.on('join',m=>{if(m.isMe||RM.started||RM.seats[m.peer]!=null||!RM.free.length)return;const s=RM.free.shift();RM.seats[m.peer]=s;RM.nm[s]=String(m.data&&m.data.n||'Jogador').slice(0,14);RM.rs.push(s);r.emit('seat',{p:m.peer,s,nm:RM.nm});rmUi()});
-r.on('act',m=>{const s=RM.seats[m.peer],a=m.data||{},w=RM.wait[s];if(s==null||!w||G.cur!=s)return;if(a.t=='p'){const c=G.h[s][a.i];if(!c)return;RM.wait[s]=0;w({card:c})}else if(a.t=='t'&&G.val<12&&!G.nr&&G.lr!=s%2){RM.wait[s]=0;w({truco:1})}});
+async function rmHost(){const code=Math.random().toString(36).slice(2,6),r=await rmOpen(code);if(!r)return;Object.assign(RM,{room:r,code,host:1,g:0,started:0,seats:{},nm:{0:P.name},rs:[],free:Array.from({length:RM.n-1},(_,i)=>i+1)});
+r.on('join',m=>{if(m.isMe||RM.started||RM.seats[m.peer]!=null||!RM.free.length)return;const s=RM.free.shift();RM.seats[m.peer]=s;RM.nm[s]=String(m.data&&m.data.n||'Jogador').slice(0,14);RM.rs.push(s);r.emit('seat',{p:m.peer,s,nm:RM.nm,g:RM.gm,n:RM.n});rmUi()});
+r.on('act',m=>{if(RM.gm!='tr')return gAct(m);const s=RM.seats[m.peer],a=m.data||{},w=RM.wait[s];if(s==null||!w||G.cur!=s)return;if(a.t=='p'){const c=G.h[s][a.i];if(!c)return;RM.wait[s]=0;w({card:c})}else if(a.t=='t'&&G.val<12&&!G.nr&&G.lr!=s%2){RM.wait[s]=0;w({truco:1})}});
 r.on('ans',m=>{const s=RM.seats[m.peer],w=RM.answ[s],a=m.data&&m.data.a;if(s==null||!w||!'aru'.includes(a))return;RM.answ[s]=0;RM.ask=null;w(a)});rmUi()}
-function rmGo(){RM.started=1;RM.room.emit('start',{n:RM.n});start(RM.n);G.names=G.names.map((x,i)=>i&&RM.nm[i]?RM.nm[i]:x);RM.full=G.names.map((x,i)=>i?(RM.nm[i]||'IA '+i):P.name)}
+function rmGo(){RM.started=1;RM.room.emit('start',{g:RM.gm,n:RM.n});if(RM.gm=='pk'){P.pkn=RM.n-2;pkStart();PK.pl.forEach((p,i)=>{if(i&&RM.nm[i])p.n=RM.nm[i]})}else if(RM.gm=='ck'){P.ckn=RM.n-2;ckStart();CK.names=CK.names.map((x,i)=>i&&RM.nm[i]?RM.nm[i]:x);RM.full=CK.names.map((x,i)=>i?x:P.name)}else{start(RM.n);G.names=G.names.map((x,i)=>i&&RM.nm[i]?RM.nm[i]:x);RM.full=G.names.map((x,i)=>i?(RM.nm[i]||'IA '+i):P.name)}}
 async function rmJoin(){const code=($('rc').value||'').toLowerCase().trim(),r=await rmOpen(code);if(!r)return;Object.assign(RM,{room:r,code,g:1,host:0,seat:null,me:null,hp:null,nm:{}});
-r.on('join',m=>{if(m.isMe&&m.sameTab)RM.me=m.peer});r.on('seat',m=>{const d=m.data||{};RM.nm=d.nm||RM.nm;if(d.p==RM.me)RM.seat=d.s;rmUi()});
-r.on('start',m=>{if(RM.seat==null)return;RM.hp=m.peer;G={dead:0,n:m.data.n};$('end').style.display='none';show('game')});
-r.on('st',m=>{const d=m.data;if(m.peer!=RM.hp||!d||d.k!=RM.seat)return;G=d.v;render();gmod()});
+r.on('join',m=>{if(m.isMe&&m.sameTab)RM.me=m.peer});r.on('seat',m=>{const d=m.data||{};RM.nm=d.nm||RM.nm;if(d.g){RM.gm=d.g;RM.n=d.n}if(d.p==RM.me)RM.seat=d.s;rmUi()});
+r.on('start',m=>{if(RM.seat==null)return;RM.hp=m.peer;RM.gm=m.data.g||'tr';G={dead:0,n:m.data.n};$('end').style.display='none';show(RM.gm=='tr'?'game':RM.gm)});
+r.on('st',m=>{const d=m.data;if(m.peer!=RM.hp||!d||d.k!=RM.seat)return;if(RM.gm=='pk'){PK=d.v;PK.hres=a=>RM.room.emit('act',{a:a[0],v:a[1]});pkRender()}else if(RM.gm=='ck'){ckGet(d.v);ckRender()}else{G=d.v;render();gmod()}});
 r.on('fx',m=>{if(m.peer!=RM.hp||!m.data)return;let t=String(m.data.t);if(RM.seat%2)t=t.replace(/Azul|Vermelha/g,x=>x=='Azul'?'Vermelha':'Azul');const f=$('fx');f.textContent=t;f.style.display='grid';f.classList.remove('z');void f.offsetWidth;f.classList.add('z');beep(500,.15);setTimeout(()=>f.style.display='none',m.data.ms||1000)});
 r.on('end',m=>{if(m.peer==RM.hp&&m.data)gEnd(m.data)});await sleep0(300);r.emit('join',{n:P.name});rmUi('Entrando na sala... aguarde a vaga.')}
+const _pr=pkRender;pkRender=function(){_pr();bcPk()};const _cr=ckRender;ckRender=function(){_cr();bcCk()};
+function bcPk(now){if(!RM.host||RM.gm!='pk'||!RM.started)return;clearTimeout(RM.t);const f=()=>RM.rs.forEach(k=>RM.room.emit('st',{k,v:pkView(k)}));now?f():RM.t=setTimeout(f,60)}
+function bcCk(now){if(!RM.host||RM.gm!='ck'||!RM.started)return;clearTimeout(RM.t);const f=()=>RM.rs.forEach(k=>RM.room.emit('st',{k,v:ckView(k)}));now?f():RM.t=setTimeout(f,60)}
+function pkView(k){const n=PK.pl.length,m=j=>(j+k)%n,hid=()=>({r:2,s:0});return{pl:PK.pl.map((_,j)=>{const p=PK.pl[m(j)],sh=j==0||(PK.show&&!p.fold);return{id:j,n:j?p.n:'Você',chips:p.chips,bet:p.bet,fold:p.fold,allin:p.allin,out:p.out,sc:PK.show&&!p.fold?p.sc:0,h:sh?p.h:p.h.map(hid)}}),comm:PK.comm.map((c,i)=>i<PK.vis?c:hid()),vis:PK.vis,pot:PK.pot,cb:PK.cb,st:PK.st,dl:(PK.dl-k+n)%n,cur:PK.cur<0?-1:(PK.cur-k+n)%n,show:PK.show,msg:PK.msg,log:PK.log.slice(0,5),hist:PK.hist,hum:!!RM.wait[k]}}
+function ckView(k){const n=CK.n,m=j=>(j+k)%n;return{n,names:CK.names.map((_,j)=>j?RM.full[m(j)]:'Você'),sc:CK.sc.map((_,j)=>CK.sc[m(j)]),hist:CK.hist.slice(0,8),h:CK.h.map((_,j)=>j==0||CK.show?CK.h[m(j)]:Array(CK.h[m(j)].length).fill({r:1,s:0,j:0})),st:{length:CK.st.length},dc:[CK.dc[CK.dc.length-1]],turn:(CK.turn-k+n)%n,ph:CK.ph,show:CK.show,my:!!RM.wait[k],msg:k==CK.turn&&!CK.show?(CK.ph?'Toque em BATER ou descarte 1 carta.':'Sua vez: compre do monte ou do descarte (ou BATER).'):CK.msg}}
+const cid=c=>({r:c.r,s:c.s,j:c.j|0});
+function ckGet(v){const o=(CK&&CK.h&&CK.h[0])||[],id=c=>c.r+'-'+c.s+'-'+(c.j|0),nw=v.h[0].slice(),ord=[];o.forEach(c=>{const x=nw.findIndex(y=>id(y)==id(c));if(x>=0)ord.push(nw.splice(x,1)[0])});v.h[0]=ord.concat(nw);v.sel=CK&&CK.sel&&o.length==v.h[0].length?CK.sel:new Set();v.res=v.my?(w=>{CK.res=0;RM.room.emit('act',{v:Array.isArray(w)?[w[0],w[1]>=0?cid(CK.h[0][w[1]]):null]:w})}):0;CK=v}
+function remPk(s){return new Promise(r=>{RM.wait[s]=r;PK.cur=s;bcPk(1);setTimeout(()=>{if(RM.wait[s]===r){RM.wait[s]=0;r([PK.cb>PK.pl[s].bet?'f':'c',0])}},90000)})}
+const rwait=t=>new Promise(r=>{RM.wait[t]=r;bcCk(1);setTimeout(()=>{if(RM.wait[t]===r){RM.wait[t]=0;r('TO')}},120000)});
+async function ckRemote(t){const h=CK.h[t],id=c=>c?h.findIndex(x=>x.r==c.r&&x.s==c.s&&(x.j|0)==(c.j|0)):-1;CK.ph=0;CK.msg='Vez de '+CK.names[t];ckRender();let f;
+while(!f){const v=await rwait(t);if(v=='TO'||v=='s')f='s';else if(v=='d')f='d';else if(v=='b'&&P.cb!=1&&ok(h))return 'win'}
+if(!draw(t,f=='d'))return 'draw';CK.ph=1;ckRender();
+while(1){const v=await rwait(t);if(v=='TO'){CK.dc.push(h.pop());return 0}if(!Array.isArray(v))continue;const i=id(v[1]);
+if(v[0]=='x'&&i>=0){CK.dc.push(h.splice(i,1)[0]);return 0}
+if(v[0]=='b'){if(i<0&&P.cb!=0&&ok(h))return 'win';if(i>=0&&P.cb!=1&&ok(h.filter((_,x)=>x!=i))){CK.dc.push(h.splice(i,1)[0]);return 'win'}}}}
+function gAct(m){const s=RM.seats[m.peer],a=m.data||{},w=RM.wait[s];if(s==null||!w)return;
+if(RM.gm=='pk'){const v=Math.max(0,Math.min(+a.v||0,PK.pl[s].chips));if(!['f','c','r','a'].includes(a.a)||(a.a=='r'&&v<20))return;RM.wait[s]=0;w([a.a,v])}else{RM.wait[s]=0;w(a.v)}}
+function gEnd2(d){const k=RM.seat,ck=d.g=='ck',win=ck?d.sc[k]==Math.min(...d.sc):d.ch[k]>=Math.max(...d.ch)||d.ch[k]>1000,t=ck?'Pontos: '+d.sc.join(' · '):'Fichas: '+d.ch.join(' · ');rec(d.g,win,t+' (sala)',win?50:10);try{RM.room.leave()}catch(e){}RM.g=0;RM.room=null;beep(win?660:150,.4);const e=$('end');e.style.display='grid';e.innerHTML=`<div class=box><div class=big>${win?'🏆 VITÓRIA!':'FIM DE JOGO'}</div><p>${t}</p><button onclick="$('end').style.display='none';show('menu')">Menu</button></div>`}
+function rmG(g){RM.gm=g;RM.n=g=='tr'?2:3;rmUi()}
 const sleep0=ms=>new Promise(r=>setTimeout(r,ms));
 theme();
 home();
