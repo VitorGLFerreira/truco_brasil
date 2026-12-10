@@ -19,35 +19,19 @@ button:hover{filter:brightness(1.15)}button:disabled{opacity:.4;pointer-events:n
 .hand{display:flex;gap:6px}.seat.l .hand,.seat.r .hand{flex-direction:column;gap:2px}
 .nm{padding:2px 10px;border-radius:99px;background:#0008}.nm.cur{box-shadow:0 0 14px 4px var(--gold)}
 .ctr{grid-area:c;display:grid;grid-template:repeat(3,auto)/repeat(3,auto);gap:4px;justify-items:center;align-items:center}
-
-/* Cartas Base */
-.card{width:clamp(46px,12vw,70px);aspect-ratio:2/3;background:#fff;color:#111;border-radius:8px;position:relative;box-shadow:0 3px 8px #0007;font-family:Georgia,serif;transition:transform .15s,box-shadow .15s;user-select:none}
+.card{width:clamp(46px,12vw,70px);aspect-ratio:2/3;background:#fff;color:#111;border-radius:8px;position:relative;box-shadow:0 3px 8px #0007;font-family:Georgia,serif}
 .card b{position:absolute;left:5px;top:3px;font-size:clamp(12px,3.4vw,18px)}
 .card b.bt{left:auto;top:auto;right:5px;bottom:3px;transform:rotate(180deg)}
 .card i{position:absolute;left:5px;top:clamp(16px,4.6vw,24px);font-style:normal;font-size:clamp(10px,3vw,15px)}
 .card span{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(24px,7vw,40px)}
 .rd{color:#c62828}.man{outline:3px solid var(--gold)}
 .back{background:repeating-linear-gradient(45deg,#1b3a8a 0 6px,#2a56c4 6px 12px);border:3px solid #fff}
-
-/* Estilização de Cartas */
-body.cs-1 .card:not(.back){background:linear-gradient(145deg,#22201d,#11100e);color:#f5d35a;border:2px solid #d9a016;box-shadow:0 4px 12px #000a}
-body.cs-1 .card:not(.back).rd{color:#ff5252}
-body.cs-1 .card.back{background:repeating-linear-gradient(45deg,#4a3500 0 6px,#7a5a00 6px 12px);border:3px solid #f5d35a}
-
-body.cs-2 .card:not(.back){background:#0b0f19;color:#00f3ff;border:2px solid #00f3ff;box-shadow:0 0 10px #00f3ff66}
-body.cs-2 .card:not(.back).rd{color:#ff2a85;border-color:#ff2a85;box-shadow:0 0 10px #ff2a8566}
-body.cs-2 .card.back{background:repeating-linear-gradient(-45deg,#120428 0 6px,#2a0845 6px 12px);border:2px solid #00f3ff;box-shadow:0 0 10px #00f3ff55}
-
-body.cs-3 .card:not(.back){background:radial-gradient(circle,#fdf6e3,#e6d5b8);color:#3e2723;border:2px solid #8d6e63;border-radius:10px}
-body.cs-3 .card:not(.back).rd{color:#9e2a2b}
-body.cs-3 .card.back{background:repeating-linear-gradient(45deg,#5d4037 0 6px,#3e2723 6px 12px);border:3px solid #d7ccc8}
-
 .sm{width:clamp(30px,8vw,44px)}
 .hand.on .card{cursor:pointer}.hand.on .card:hover{transform:translateY(-12px);box-shadow:0 0 16px var(--gold)}
 .deal{animation:dl .45s backwards}@keyframes dl{from{transform:translateY(-70px) scale(.5);opacity:0}}
 .pl{animation:pl .35s}@keyframes pl{from{transform:translateY(80px) scale(1.3);opacity:.3}}
 .win{outline:4px solid #ffe066;box-shadow:0 0 20px #ffe066}
-.bar{display:flex;gap:10px;justify-content:center;margin:12px 0;flex-wrap:wrap}.bar button{min-width:140px}
+.bar{display:flex;gap:10px;justify-content:center;margin:12px 0}.bar button{min-width:150px}
 #hist{font-size:13px;background:#0006;border-radius:12px;padding:10px;line-height:1.6}
 #fx{position:fixed;inset:0;display:none;place-items:center;pointer-events:none;z-index:9;text-align:center;padding:20px;font:900 clamp(34px,10vw,90px) Georgia,serif;color:var(--gold);text-shadow:0 0 30px var(--red),0 4px 0 #000}
 #fx.z{animation:z .5s}@keyframes z{from{transform:scale(2.4);opacity:0}}
@@ -58,35 +42,30 @@ input{font:inherit;padding:8px;border-radius:8px;border:0;margin-left:6px}
 h2{font-family:Georgia,serif;color:var(--gold)}.rules p{line-height:1.55}
 .gm{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0}.gc{background:#0009;border:2px solid var(--gold);border-radius:18px;padding:16px;text-align:center;display:grid;gap:8px;align-content:start}.gc .ic{font:700 38px Georgia,serif;color:#fff;letter-spacing:2px}.gc h2{margin:0}
 .tb{background:radial-gradient(ellipse,var(--f1,#12804a),var(--f2,#0a4a2c));border:8px solid #5a3a1a;border-radius:28px;padding:12px;display:grid;gap:14px;justify-items:center;min-height:430px;align-content:space-between}.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}.pseat{background:#0008;border-radius:12px;padding:6px 10px;text-align:center;font-size:13px;display:inline-block}.pseat.cur{box-shadow:0 0 14px 4px var(--gold)}.pseat.f{opacity:.45}.hand2{display:flex;gap:4px;justify-content:center;margin-top:4px}.sel{transform:translateY(-14px);outline:3px solid var(--gold)}.hand2 .card{cursor:pointer}
-.cprev{display:flex;gap:10px;justify-content:center;align-items:center;padding:12px;background:#0005;border-radius:14px;margin:10px 0}
-.hlist{background:#0007;border:1px solid #fff2;border-radius:14px;padding:14px;line-height:1.8;margin:14px 0}
+.sc{max-width:580px;margin:10px auto;background:#000a;border:2px solid var(--gold);border-radius:22px;padding:22px}.sc h2{margin:0;font-size:30px}.sec{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin:20px 0 6px;border-bottom:1px solid #fff2;padding-bottom:5px}.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 0}.ot{display:flex;gap:10px;align-items:center}.ot span{font-size:24px}.ot small{display:block;opacity:.65;font-size:12px}.seg{display:flex;background:#0007;border-radius:12px;padding:3px;gap:3px}.seg button{padding:8px 13px;background:transparent;font-size:14px}.seg button.on{background:linear-gradient(#f5d35a,#d9a016);color:#2a1d00}.sum{margin-top:18px;padding:10px;border-radius:12px;background:#ffffff14;font-size:14px;text-align:center}.go{width:100%;margin-top:12px;font-size:18px;padding:14px}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body>
 <div id=menu class="scr on"><div class=logo>♠ TRUCO ♥<br>BRASIL</div><div id=prof class=prof></div>
-<div class=gm><div class=gc><div class=ic>♠ ♥ ♣</div><h2>Truco</h2><p>Chame o truco, blefe e vença seus adversários!</p><button class=gold onclick="setup('tr',2)">JOGAR TRUCO</button><button onclick="setup('tr',4)">Truco 2x2 com parceiro</button><button onclick="rmG('tr')">Criar partida com amigos</button></div><div class=gc><div class=ic>🪙 A♠ K♠</div><h2>Poker</h2><p>Use sua estratégia e forme a melhor mão!</p><button class=gold onclick="setup('pk')">JOGAR POKER</button><button onclick="rmG('pk')">Criar partida com amigos</button></div><div class=gc><div class=ic>4♥ 5♥ 6♥</div><h2>Cacheta</h2><p>Monte suas combinações e seja o primeiro a bater!</p><button class=gold onclick="setup('ck')">JOGAR CACHETA</button><button onclick="rmG('ck')">Criar partida com amigos</button></div></div><div class=bar><button onclick="show('rules')">REGRAS DO TRUCO</button><button onclick="show('hist_scr')">HISTÓRICO</button><button onclick="show('cfg')">CONFIGURAÇÕES</button></div><div id=ach class=ach></div></div>
+<div class=gm><div class=gc><div class=ic>♠ ♥ ♣</div><h2>Truco</h2><p>Chame o truco, blefe e vença seus adversários!</p><button class=gold onclick="setup('tr')">JOGAR TRUCO</button></div><div class=gc><div class=ic>🪙 A♠ K♠</div><h2>Poker</h2><p>Use sua estratégia e forme a melhor mão!</p><button class=gold onclick="setup('pk')">JOGAR POKER</button></div><div class=gc><div class=ic>4♥ 5♥ 6♥</div><h2>Cacheta</h2><p>Monte suas combinações e seja o primeiro a bater!</p><button class=gold onclick="setup('ck')">JOGAR CACHETA</button></div></div><div class=bar><button onclick="show('rules')">REGRAS DO TRUCO</button><button onclick="show('cfg')">CONFIGURAÇÕES</button><button onclick="hist('all')">HISTÓRICO</button></div><div id=hl style="text-align:center;font-size:13px;margin-top:10px"></div><div id=ach class=ach></div></div>
 <div id=rules class="scr rules"><h2>Regras (Truco Paulista)</h2>
 <p>Baralho de 40 cartas (sem 8, 9, 10 e curingas). Cada jogador recebe 3 cartas. A carta <b>vira</b> define a <b>manilha</b>: a carta seguinte na ordem 4-5-6-7-Q-J-K-A-2-3. Entre as manilhas: Paus (zap) &gt; Copas &gt; Espadas &gt; Ouros.</p>
 <p>Demais cartas, da mais forte à mais fraca: 3, 2, A, K, J, Q, 7, 6, 5, 4. Cada mão tem até 3 rodadas; vence quem ganhar 2. Se a primeira empatar, a segunda decide; se a segunda empatar, vale a primeira; se tudo empatar, ninguém pontua.</p>
 <p>A mão vale 1 ponto. TRUCO sobe para 3; o adversário pode aceitar, correr (quem pediu ganha o valor anterior) ou aumentar para 6, depois 9 e 12. Quem pediu o último aumento não pode pedir de novo. Vence a partida quem chegar a 12 pontos. Se a vira for o 2 ou o 3, a manilha é o 4 (o 3 nunca é manilha). Mão de onze: a dupla com 11 pontos vê as cartas e escolhe jogar (a mão vale 3, sem truco) ou correr (o adversário ganha 1). Mão de ferro: se as duas duplas têm 11, joga-se no escuro, sem ver as próprias cartas, valendo a partida. No 2x2 você joga com o Parceiro (azul) contra os Oponentes (vermelhos).</p>
 <button onclick="show('menu')">Voltar</button></div>
 <div id=cfg class=scr></div>
-<div id=hist_scr class=scr></div>
-<div id=game class="scr"><div id=hud></div><div id=tbl></div><div class=bar><button id=tr class=gold onclick="clickTr()">TRUCO</button><button class=red onclick="quit()">Sair</button></div><div id=hist></div></div>
-<div id=set class=scr></div><div id=rm class=scr></div><div id=pk class=scr><div id=pkh style="text-align:center;margin-bottom:8px"></div><div id=pkt class=tb></div><div class=bar id=pka></div><div class=bar><button onclick="pkEnd()">Encerrar mesa</button><button class=red onclick="quit()">Sair</button></div><div id=pkl style="font-size:13px;background:#0006;border-radius:12px;padding:10px;line-height:1.6"></div></div><div id=ck class=scr><div id=ckh style="text-align:center;margin-bottom:8px"></div><div id=ckt class=tb></div><div class=bar id=cka style="flex-wrap:wrap"></div><div id=ckl style="font-size:13px;background:#0006;border-radius:12px;padding:10px;line-height:1.6"></div></div><div id=fx></div><div id=mod></div><div id=end></div>
+<div id=game class=scr><div id=hud></div><div id=tbl></div><div class=bar><button id=tr class=gold onclick="clickTr()">TRUCO</button><button class=red onclick="quit()">Sair</button></div><div id=hist></div></div>
+<div id=set class=scr></div><div id=rm class=scr></div><div id=hs class=scr></div><div id=pk class=scr><div id=pkh style="text-align:center;margin-bottom:8px"></div><div id=pkt class=tb></div><div class=bar id=pka></div><div class=bar><button onclick="pkEnd()">Encerrar mesa</button><button class=red onclick="quit()">Sair</button></div><div id=pkl style="font-size:13px;background:#0006;border-radius:12px;padding:10px;line-height:1.6"></div></div><div id=ck class=scr><div id=ckh style="text-align:center;margin-bottom:8px"></div><div id=ckt class=tb></div><div class=bar id=cka style="flex-wrap:wrap"></div><div id=ckl style="font-size:13px;background:#0006;border-radius:12px;padding:10px;line-height:1.6"></div></div><div id=fx></div><div id=mod></div><div id=end></div>
 <script>
 const S=['♦','♠','♥','♣'],R=['4','5','6','7','Q','J','K','A','2','3'],NX={1:3,3:6,6:9,9:12},NM={3:'TRUCO',6:'SEIS',9:'NOVE',12:'DOZE'},AV=['😎','🤠','🧑‍🌾','👑','🦊'];
-const CS=['Clássico','Ouro Real','Neon','Pergaminho'];
 const $=i=>document.getElementById(i);
 let P;try{P=JSON.parse(localStorage.getItem('tb'))}catch(e){}
-P=Object.assign({name:'Jogador',xp:0,w:0,l:0,d:1,snd:1,av:0,hw:0,t12:0,cs:0},P||{});
+P=Object.assign({name:'Jogador',xp:0,w:0,l:0,d:1,snd:1,av:0,hw:0,t12:0},P||{});
 const save=()=>{try{localStorage.setItem('tb',JSON.stringify(P))}catch(e){}};
 const AC=[['Primeira vitória',p=>p.w>=1],['Veterano: 10 vitórias',p=>p.w>=10],['Mestre: vencer no Difícil',p=>p.hw],['Doze: mão de 12 pontos',p=>p.t12]];
 let ac;function beep(f,d=.08){if(!P.snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;o.type='triangle';g.gain.value=.08;o.connect(g);g.connect(ac.destination);o.start();g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+d);o.stop(ac.currentTime+d)}catch(e){}}
-function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==id));if(id=='menu')home();if(id=='cfg')cfg();if(id=='hist_scr')histScr()}
-function cardPreview(){return `<div class=cprev><div class="card"><b>A</b><i>♠</i><span>♠</span><b class=bt>A</b></div><div class="card rd"><b>7</b><i>♥</i><span>♥</span><b class=bt>7</b></div><div class="card back"></div></div>`}
+function show(id){document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id==id));if(id=='menu')home();if(id=='cfg')cfg()}
 function home(){const t=P.w+P.l;$('prof').innerHTML=`<span style="font-size:42px">${AV[P.av]}</span><div><b>${P.name}</b><br>Nível ${1+(P.xp/100|0)} · XP ${P.xp%100}/100<br>${P.w} vitórias, ${P.l} derrotas (${t?Math.round(P.w/t*100):0}%)</div>`;$('ach').innerHTML=AC.map(a=>`<span class="${a[1](P)?'got':''}">🏆 ${a[0]}</span>`).join('')}
-function histScr(){$('hist_scr').innerHTML=`<h2>Histórico de Partidas</h2><div class=hlist><b>Placar por jogo (Vitórias x Derrotas):</b><br>🃏 Truco: ${P.g.tr[0]} x ${P.g.tr[1]}<br>🪙 Poker: ${P.g.pk[0]} x ${P.g.pk[1]}<br>🂡 Cacheta: ${P.g.ck[0]} x ${P.g.ck[1]}</div><div class=hlist><b>Últimas partidas jogadas:</b><br>${P.hl.length?P.hl.join('<br>'):'Nenhuma partida registrada ainda.'}</div><button onclick="show('menu')">Voltar</button>`}
-function cfg(){$('cfg').innerHTML=`<h2>Configurações</h2><p>Nome<input maxlength=14 value="${P.name}" oninput="P.name=this.value||'Jogador';save()"></p><p>Avatar: ${AV.map((a,i)=>`<button class="${i==P.av?'gold':''}" onclick="P.av=${i};save();cfg()">${a}</button>`).join(' ')}</p><p>Estilo das Cartas: ${CS.map((a,i)=>`<button class="${i==(P.cs||0)?'gold':''}" onclick="P.cs=${i};theme();save();cfg()">${a}</button>`).join(' ')}</p>${cardPreview()}<p>Dificuldade: ${['Fácil','Médio','Difícil'].map((a,i)=>`<button class="${i==P.d?'gold':''}" onclick="P.d=${i};save();cfg()">${a}</button>`).join(' ')}</p><p><button onclick="P.snd^=1;save();cfg()">Som: ${P.snd?'ligado':'desligado'}</button></p><button onclick="show('menu')">Voltar</button>`}
+function cfg(){$('cfg').innerHTML=`<h2>Configurações</h2><p>Nome<input maxlength=14 value="${P.name}" oninput="P.name=this.value||'Jogador';save()"></p><p>Avatar: ${AV.map((a,i)=>`<button class="${i==P.av?'gold':''}" onclick="P.av=${i};save();cfg()">${a}</button>`).join(' ')}</p><p>Dificuldade: ${['Fácil','Médio','Difícil'].map((a,i)=>`<button class="${i==P.d?'gold':''}" onclick="P.d=${i};save();cfg()">${a}</button>`).join(' ')}</p><p><button onclick="P.snd^=1;save();cfg()">Som: ${P.snd?'ligado':'desligado'}</button></p><button onclick="show('menu')">Voltar</button>`}
 let G;
 const sleep=ms=>{const g=G;return new Promise((r,j)=>setTimeout(()=>g.dead?j():r(),ms))};
 const shuf=a=>{for(let i=a.length;--i;){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -161,14 +140,25 @@ const e=$('end');e.style.display='grid';e.innerHTML=`<div class=box><div class=b
 P.g=P.g||{tr:[0,0],pk:[0,0],ck:[0,0]};P.hl=P.hl||[];
 AC.push(['Poker: vencer uma mesa',p=>p.g.pk[0]>0],['Cacheta: vencer uma partida',p=>p.g.ck[0]>0]);
 const GN={tr:'Truco',pk:'Poker',ck:'Cacheta'},TH=[['#12804a','#0a4a2c'],['#1f5fa8','#0f2f5a'],['#8a1f3d','#4a0f20']];
-function rec(g,win,t,xp){P.w+=win;P.l+=!win;P.g[g][win?0:1]++;P.xp+=xp;P.hl.unshift((win?'✅ ':'❌ ')+GN[g]+': '+t);P.hl.length=Math.min(P.hl.length,15);save()}
+function rec(g,win,t,xp){P.w+=win;P.l+=!win;P.g[g][win?0:1]++;P.xp+=xp;P.hx=P.hx||[];P.hx.unshift({g,win:!!win,t,xp,d:P.d,ts:Date.now()});P.hx.length=Math.min(P.hx.length,60);P.hl.unshift((win?'✅ ':'❌ ')+GN[g]+': '+t);P.hl.length=Math.min(P.hl.length,8);save()}
+const _h=home;home=function(){_h();$('hl').innerHTML=`<b>Por jogo (V x D):</b> Truco ${P.g.tr.join('x')} · Poker ${P.g.pk.join('x')} · Cacheta ${P.g.ck.join('x')}<br>`+P.hl.join('<br>')};
 const sl=ms=>sleep(ms*[1.6,1,.5][P.sp==null?1:P.sp]);
-function theme(){const s=document.documentElement.style,t=TH[P.th||0];s.setProperty('--f1',t[0]);s.setProperty('--f2',t[1]);document.body.className='cs-'+(P.cs||0)}
-function setup(g,tn){if(tn)P.trn=tn;theme();const o=(k,a,d)=>a.map((x,i)=>`<button class="${(P[k]==null?d:P[k])==i?'gold':''}" onclick="P.${k}=${i};theme();save();setup('${g}')">${x}</button>`).join(' ');
-const playersHtml=g=='tr'?`<p>Modo: ${[2,4].map(n=>`<button class="${(P.trn||2)==n?'gold':''}" onclick="P.trn=${n};save();setup('tr')">${n==2?'1x1':'2x2 com parceiro'}</button>`).join(' ')}</p>`:`<p>Jogadores: ${o(g+'n',['2','3','4'],g=='pk'?2:1)}</p>`;
-const extraHtml=g=='ck'?`<p>Variação: ${o('cj',['Sem curingas','Com 4 curingas'],1)}</p><p>Bater com: ${o('cb',['9 cartas (descarta 1)','10 cartas (sem descartar)','9 ou 10'],2)}</p>`:g=='pk'?'<p>Blinds 10/20, 1000 fichas virtuais por jogador.</p>':'<p>Partida até 12 pontos (Truco Paulista).</p>';
-const startCall=g=='tr'?`start(${P.trn||2})`:`${g}Start()`;
-$('set').innerHTML=`<h2>${GN[g]}: preparar partida</h2>${playersHtml}<p>Estilo das Cartas: ${o('cs',CS,0)}</p>${cardPreview()}<p>Dificuldade da IA: ${o('d',['Fácil','Médio','Difícil'],1)}</p>${g!='tr'?`<p>Velocidade: ${o('sp',['Lenta','Normal','Rápida'],1)}</p><p>Mesa: ${o('th',['Verde','Azul','Vinho'],0)}</p>`:''}<p>Som: ${o('snd',['Mudo','Ligado'],1)}</p>${extraHtml}<button class=gold onclick="${startCall}">COMEÇAR</button> <button onclick="show('menu')">Voltar</button>`;show('set')}
+function theme(){const s=document.documentElement.style,t=TH[P.th||0];s.setProperty('--f1',t[0]);s.setProperty('--f2',t[1])}
+function hist(f){f=f||'all';const L=(P.hx||[]).filter(x=>f=='all'||x.g==f),V=L.filter(x=>x.win).length,D=['Fácil','Médio','Difícil'],tab=(k,t)=>`<button class="${f==k?'gold':''}" onclick="hist('${k}')">${t}</button>`;
+$('hs').innerHTML=`<div class=sc><h2>Histórico de partidas</h2><div class=row style="margin:10px 0">${tab('all','Todos')}${tab('tr','Truco')}${tab('pk','Poker')}${tab('ck','Cacheta')}</div><div class=sum>${L.length} partidas · ${V} vitórias · ${L.length-V} derrotas · ${L.length?Math.round(V/L.length*100):0}% de vitórias</div><div style="margin-top:12px;display:grid;gap:8px">${L.length?L.map(x=>`<div class=opt style="background:#ffffff10;border-radius:12px;padding:10px 12px;border-left:4px solid ${x.win?'#3ecf6e':'var(--red)'}"><div class=ot><span>${{tr:'♠',pk:'🪙',ck:'♥'}[x.g]}</span><div><b>${GN[x.g]} · ${x.win?'Vitória':'Derrota'}</b><small>${x.t}</small></div></div><small style="text-align:right;opacity:.7">${new Date(x.ts).toLocaleString('pt-BR',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}<br>IA ${D[x.d]} · +${x.xp} XP</small></div>`).join(''):'<p style="opacity:.7;text-align:center">Nenhuma partida registrada ainda.</p>'}</div><button class=go style="background:#ffffff22" onclick="show('menu')">Voltar</button></div>`;show('hs')}
+function trStart(){start(P.trn==1?4:2)}
+function setup(g){theme();const D=['Fácil','Médio','Difícil'],cur=(k,d)=>P[k]==null?d:P[k],
+seg=(k,a,d)=>`<div class=seg>${a.map((x,i)=>`<button class="${cur(k,d)==i?'on':''}" onclick="P.${k}=${i};save();setup('${g}')">${x}</button>`).join('')}</div>`,
+row=(ic,t,sub,k,a,d)=>`<div class=opt><div class=ot><span>${ic}</span><div><b>${t}</b><small>${sub}</small></div></div>${seg(k,a,d)}</div>`,
+info=(ic,t,sub)=>`<div class=opt><div class=ot><span>${ic}</span><div><b>${t}</b><small>${sub}</small></div></div></div>`;
+let part,sum;
+if(g=='tr'){part=row('🃏','Modo','1x1 ou 2x2 com parceiro IA','trn',['1x1','2x2'],0)+info('📜','Regras','Truco Paulista, mão de onze e mão de ferro');sum=['1x1','2x2'][cur('trn',0)]+' contra a IA'}
+else if(g=='pk'){part=row('👥','Jogadores','Você e as IAs na mesa','pkn',['2','3','4'],2)+info('🪙','Fichas','1000 fichas virtuais, blinds 10/20');sum=(cur('pkn',2)+2)+' jogadores'}
+else{part=row('👥','Jogadores','Você e as IAs na mesa','ckn',['2','3','4'],1)+row('🃏','Curingas','4 curingas no baralho','cj',['Sem','Com'],1)+row('✋','Bater com','Cartas combinadas para bater','cb',['9','10','9 ou 10'],2);sum=(cur('ckn',1)+2)+' jogadores, '+(cur('cj',1)?'com':'sem')+' curingas'}
+const look=(g!='tr'?row('⚡','Velocidade','Ritmo das jogadas da IA','sp',['Lenta','Normal','Rápida'],1)+row('🎨','Mesa','Cor do tecido','th',['Verde','Azul','Vinho'],0):'')+row('🔊','Som','Efeitos sonoros','snd',['Mudo','Ligado'],1);
+$('set').innerHTML=`<div class=sc><h2>${GN[g]}</h2><small style="opacity:.7">Configure a partida</small><div class=sec>Partida</div>${part}<div class=sec>Inteligência artificial</div>${row('🧠','Dificuldade','Como a IA joga','d',D,1)}<div class=sec>Aparência e som</div>${look}<div class=sum>${GN[g]} · ${sum} · IA ${D[cur('d',1)]}</div><button class="gold go" onclick="${g}Start()">COMEÇAR PARTIDA</button><button class=go style="background:#ffffff22" onclick="show('menu')">Voltar</button></div>`;show('set')}
+function setupOld(g){theme();const o=(k,a,d)=>a.map((x,i)=>`<button class="${(P[k]==null?d:P[k])==i?'gold':''}" onclick="P.${k}=${i};save();setup('${g}')">${x}</button>`).join(' ');
+$('set').innerHTML=`<h2>${GN[g]}: configurar</h2><p>Jogadores: ${o(g+'n',['2','3','4'],g=='pk'?2:1).replace(/>(\d)</g,(m,d)=>'>'+d+'<')}</p><p>Dificuldade da IA: ${o('d',['Fácil','Médio','Difícil'],1)}</p><p>Velocidade: ${o('sp',['Lenta','Normal','Rápida'],1)}</p><p>Som: ${o('snd',['Mudo','Ligado'],1)}</p><p>Mesa: ${o('th',['Verde','Azul','Vinho'],0)}</p>${g=='ck'?`<p>Variação: ${o('cj',['Sem curingas','Com 4 curingas'],1)}</p><p>Bater com: ${o('cb',['9 cartas (descarta 1)','10 cartas (sem descartar)','9 ou 10'],2)}</p>`:'<p>Blinds 10/20, 1000 fichas virtuais por jogador.</p>'}<button class=gold onclick="${g}Start()">COMEÇAR</button> <button onclick="show('menu')">Voltar</button>`;show('set')}
 function over(win,t,g){beep(win?660:150,.4);$('mod').style.display='none';const e=$('end');e.style.display='grid';e.innerHTML=`<div class=box><div class=big>${win?'🏆 VITÓRIA!':'FIM DE JOGO'}</div><p>${t}</p><button class=gold onclick="$('end').style.display='none';setup('${g}')">Jogar de novo</button><button onclick="$('end').style.display='none';show('menu')">Menu</button></div>`}
 /* ===== POKER ===== */
 let PK;const PKN=['Carta alta','Um par','Dois pares','Trinca','Sequência','Flush','Full House','Quadra','Straight Flush','Royal Flush'];
